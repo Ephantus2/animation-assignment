@@ -1,0 +1,76 @@
+/* Basic styles */
+body {
+  font-family: sans-serif;
+  text-align: center;
+  padding: 50px;
+  background-color: #f0f0f0;
+}
+
+/* Card container */
+.card-container {
+  perspective: 1000px;
+  width: 300px;
+  margin: 0 auto 30px;
+}
+
+/* Profile Card */
+.card {
+  width: 100%;
+  height: 200px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1s;
+}
+
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Front side */
+.card-front {
+  background-color: #ffffff;
+}
+
+/* Back side */
+.card-back {
+  background-color: #4a90e2;
+  color: white;
+  transform: rotateY(180deg);
+}
+
+/* Flipped state */
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+/* Button */
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+/* Button hover animation */
+button:hover {
+  background-color: #4a90e2;
+  color: white;
+}
+
+/* Keyframe animation (optional example) */
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.counter span {
+  font-weight: bold;
+  animation: pop 0.3s ease-in-out;
+}
